@@ -33,29 +33,53 @@ const projects = [
 ];
 
 const pad = n => String(n).padStart(2, '0');
-const count = m => {
-  const vids = m.filter(x => x.v).length, imgs = m.length - vids;
+const cover = p => p.media[0].poster || p.media[0].i;
+const nVid = p => p.media.filter(x => x.v).length;
+const count = p => {
+  const vids = nVid(p), imgs = p.media.length - vids;
   return [vids && `${vids} video${vids > 1 ? 's' : ''}`, imgs && `${imgs} still${imgs > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
 };
 const el = x => x.v
   ? `<video src="${x.v}" poster="${x.poster}" muted loop playsinline preload="none"></video>`
   : `<img src="${x.i}" alt="" loading="lazy">`;
 
-document.getElementById('index').innerHTML = projects.map((p, n) =>
-  `<li><a href="#sc${n + 1}"><span>SC${pad(n + 1)}</span>${p.t}<em>${count(p.media)}</em></a></li>`).join('');
+// SD-card index
+document.getElementById('sd').innerHTML = projects.map((p, n) => `
+  <a class="sd" href="#sc${n + 1}" style="--tilt:${(n % 3 - 1) * 2}deg">
+    <span class="lock">Lock ▸</span>
+    <span class="sd-label">
+      <span class="sd-top">SC${pad(n + 1)}</span>
+      <img src="${cover(p)}" alt="" loading="lazy">
+      <span class="sd-name">${p.t}</span>
+      <span class="sd-cap">${count(p)}</span>
+    </span>
+  </a>`).join('');
 
+// Scenes: clapperboard header, lead video, stills on a film strip
 document.getElementById('scenes').innerHTML = projects.map((p, n) => {
   const [lead, ...rest] = p.media;
   return `<section class="scene" id="sc${n + 1}">
-    <header class="scene-head">
-      <span class="sc">SC${pad(n + 1)}</span>
-      <h2>${p.t}</h2>
-      <a href="${G + p.url}" target="_blank" rel="noopener">Case study on Behance ↗</a>
-    </header>
-    <div class="lead">${el(lead)}</div>
-    ${rest.length ? `<div class="strip">${rest.map(el).join('')}</div>` : ''}
+    <div class="clap">
+      <div class="clap-bar" aria-hidden="true"></div>
+      <div class="slate">
+        <div class="prod"><b>PROD.</b><h2>${p.t}</h2></div>
+        <div class="cells">
+          <div><b>SCENE</b><span>${pad(n + 1)}</span></div>
+          <div><b>TAKE</b><span>${p.media.length}</span></div>
+          <div><b>ROLL</b><span>${nVid(p) ? 'MOTION' : 'STILLS'}</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="lead">${el(lead)}${lead.v ? '<p class="hand">tap for sound ↗</p>' : ''}</div>
+    ${rest.length ? `<div class="film">${rest.map(x => `<figure class="frame">${el(x)}</figure>`).join('')}</div>` : ''}
+    <a class="case" href="${G + p.url}" target="_blank" rel="noopener">// Full case study on Behance ↗</a>
   </section>`;
 }).join('');
+
+// Editor timeline at the bottom: one clip per project, click to jump
+const track = document.getElementById('track');
+track.insertAdjacentHTML('beforeend', projects.map((p, n) =>
+  `<a href="#sc${n + 1}" style="flex:${p.media.length + 2}" title="${p.t}">${p.t}</a>`).join(''));
 
 document.getElementById('ticker').textContent =
   (projects.map(p => p.t).join('  ✦  ') + '  ✦  ').repeat(2);
@@ -66,7 +90,6 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: 0.25 });
 document.querySelectorAll('.scene video').forEach(vid => io.observe(vid));
 
-// Click any work video to hear it.
 document.addEventListener('click', e => {
   const vid = e.target.closest('.scene video');
   if (vid) vid.muted = !vid.muted;
@@ -75,13 +98,15 @@ document.addEventListener('click', e => {
 const hero = document.querySelector('.hero-vid'), snd = document.getElementById('sound');
 snd.onclick = () => { hero.muted = !hero.muted; snd.textContent = hero.muted ? 'Sound off' : 'Sound on'; };
 
-// Timecode follows scroll position like a playhead (25 fps).
-const tc = document.getElementById('tc');
-const frames = () => Math.round(scrollY / 4);
-addEventListener('scroll', () => {
-  const f = frames(), s = Math.floor(f / 25);
+// Timecode and playhead follow scroll position (25 fps).
+const tc = document.getElementById('tc'), ph = document.getElementById('ph');
+const onScroll = () => {
+  const f = Math.round(scrollY / 4), s = Math.floor(f / 25);
   tc.textContent = `00:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 25)}`;
-}, { passive: true });
+  ph.style.left = (scrollY / Math.max(1, document.body.scrollHeight - innerHeight) * 100) + '%';
+};
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) hero.removeAttribute('autoplay'), hero.pause();
 document.getElementById('y').textContent = new Date().getFullYear();

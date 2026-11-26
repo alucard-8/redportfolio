@@ -6,66 +6,79 @@
 <title>Redouane Meziane — Video Editor &amp; Motion Designer</title>
 <meta name="description" content="Redouane Meziane, video editor and motion designer based in Algeria.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;900&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
   <a href="#" class="mark"><i class="rec"></i>RM</a>
-  <nav><a href="#reel">Reel</a><a href="#scenes">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#reel">Reel</a><a href="#cards">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <span class="tc" id="tc">00:00:00:00</span>
 </header>
 
 <section class="hero" id="reel">
   <video class="hero-vid" src="media/showreel-BPvakq8kyKV.mp4" poster="media/showreel-BPvakq8kyKV.jpg" autoplay muted loop playsinline></video>
   <div class="hero-shade"></div>
-  <div class="hero-txt">
-    <p class="kicker">Video editor &amp; motion designer · Algeria</p>
-    <h1>Redouane<br><span>Meziane</span></h1>
-    <div class="hero-row">
-      <a class="btn" href="#scenes">Watch the work ↓</a>
-      <button class="btn ghost" id="sound" type="button">Sound off</button>
-    </div>
+  <div class="corner tl">REDOUANE /<br>VIDEO EDITOR</div>
+  <div class="corner tr">REDOUANE /<br>MOTION DESIGNER</div>
+  <h1 class="blur-title">
+    <span data-t="PORTFOLIO">PORTFOLIO</span>
+    <span class="r" data-t="VIDEO EDITOR">VIDEO EDITOR</span>
+  </h1>
+  <p class="hero-note">// Redouane Meziane · Algeria</p>
+  <div class="corner bl">
+    <a class="btn" href="#cards">Watch the work ↓</a>
+    <button class="btn ghost" id="sound" type="button">Sound off</button>
   </div>
-  <div class="hero-meta"><span>SHOWREEL</span><span>16:9</span><span>● REC</span></div>
+  <a class="corner br" href="https://www.behance.net/redouanemeziane" target="_blank" rel="noopener">behance.net/redouanemeziane</a>
+  <a class="spin" href="#cards" aria-label="Scroll to work">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#c">SCROLL · SCROLL · SCROLL · SCROLL ·</textPath></text></svg>
+    <span>↓</span>
+  </a>
 </section>
 
 <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
-<section class="index">
-  <h2 class="label">Index</h2>
-  <ol id="index"></ol>
+<section id="cards">
+  <h2 class="label">// Memory cards · pick one</h2>
+  <div class="cards" id="sd"></div>
 </section>
 
 <div id="scenes"></div>
 
 <section class="about" id="about">
-  <h2 class="label">About</h2>
-  <div class="about-grid">
-    <img src="media/avatar.jpg" alt="Redouane Meziane" width="276" height="276">
-    <div>
-      <p class="big">Redouane edits and animates promo teasers, brand spots, logo animations and social reels.</p>
-      <p class="todo">[Bio: a few lines from Redouane in his own words: background, clients, how he works]</p>
-      <dl class="facts">
-        <dt>Based in</dt><dd>Algeria</dd>
-        <dt>Status</dt><dd>Available for freelance</dd>
-        <dt>Tools</dt><dd class="todo">[software he uses]</dd>
-      </dl>
+  <div class="about-photo"><img src="media/avatar.jpg" alt="Redouane Meziane" width="276" height="276"></div>
+  <div class="about-txt">
+    <h2 class="label">// About</h2>
+    <p class="big">Redouane edits and animates promo teasers, brand spots, logo animations and social reels.</p>
+    <p class="todo">[Bio: a few lines from Redouane in his own words: background, clients, how he works]</p>
+    <div class="panel">
+      <h3>Tool &amp; software</h3>
+      <p class="todo">[Software he uses, e.g. confirm with Redouane before listing]</p>
     </div>
+    <dl class="facts">
+      <dt>Based in</dt><dd>Algeria</dd>
+      <dt>Status</dt><dd>Available for freelance</dd>
+    </dl>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <p class="kicker">Got footage that needs a cut?</p>
+  <p class="kicker">Get in touch ↘</p>
   <a class="mail todo" href="#">[email address]</a>
   <ul>
     <li><a href="https://www.behance.net/redouanemeziane" target="_blank" rel="noopener">Behance ↗</a></li>
     <li><a href="https://www.instagram.com/redz_mzn/" target="_blank" rel="noopener">Instagram ↗</a></li>
     <li><span class="todo">[LinkedIn URL]</span></li>
   </ul>
-  <footer>© <span id="y"></span> Redouane Meziane · <span class="tc" id="tc2">END</span></footer>
+  <footer>© <span id="y"></span> Redouane Meziane</footer>
 </section>
+
+<nav class="timeline" aria-label="Project timeline">
+  <span class="tl-label">V1</span>
+  <div class="tl-track" id="track"><i class="playhead" id="ph"></i></div>
+</nav>
 
 <script src="main.js"></script>
 </body>
