@@ -1,26 +1,87 @@
-// Projects as listed on behance.net/redouanemeziane (Nov 2026).
-const B = 'https://www.behance.net/gallery/';
+// All projects, titles and media come from behance.net/redouanemeziane (Nov 2026).
+const G = 'https://www.behance.net/gallery/';
+const v = (id, p) => ({ v: `media/${p}-${id}.mp4`, poster: `media/${p}-${id}.jpg` });
+const i = (f, p) => ({ i: `media/${p}-${f}` });
+
 const projects = [
-  ['Visual Crew Promotional Teaser', '240956661/Visual-Crew-Promotional-Teaser', 'visual-crew'],
-  ['Super Mario Bros Animation', '240935605/Super-Mario-Bros-Animation', 'mario'],
-  ['Djezzy 5G', '240934321/Djezzy-5G', 'djezzy'],
-  ['Showreel', '240335579/Showreel', 'showreel'],
-  ['Algeria Game Challenge X', '204215329/Algeria-Game-Challenge-X', 'agcx'],
-  ['Social Media Reels', '217595435/Social-Media-Reels', 'social-reels'],
-  ['Animated Posts', '240334993/Animated-Posts', 'animated-posts'],
-  ['Full Motion Reels', '230311947/Full-motion-Reels', 'full-motion'],
-  ['Logo Animations', '208161505/Logo-Animations', 'logo-anim'],
-  ['Reels — Edits', '214896521/REELS-edits', 'reels-edits'],
+  { t: 'Visual Crew Promotional Teaser', url: '240956661/Visual-Crew-Promotional-Teaser', media: [
+    v('4_yboqfoX2j', 'visualcrew'),
+    i('23f49e240956661.694a73cda89b6.gif', 'visualcrew'), i('600deb240956661.694a73cda7abd.gif', 'visualcrew'),
+    i('b275a1240956661.694a73cda75e7.gif', 'visualcrew'), i('bc1576240956661.694a73cda7ecf.gif', 'visualcrew'),
+    i('7f154b240956661.694b05e196bc7.webp', 'visualcrew'), i('08a948240956661.694afc80eb859.webp', 'visualcrew'),
+    i('8afab0240956661.694b0551c2ea3.png', 'visualcrew')] },
+  { t: 'Super Mario Bros Animation', url: '240935605/Super-Mario-Bros-Animation', media: [
+    v('R3YZqa4Qdr5', 'mario'),
+    i('83f868240935605.6949fa98411e3.gif', 'mario'), i('77579f240935605.6949fa9841957.gif', 'mario'),
+    i('74c220240935605.6949fa9842076.gif', 'mario'), i('70376e240935605.6949fa98429c6.gif', 'mario'),
+    i('bb7a31240935605.694b0e637325a.png', 'mario'), i('f0505a240935605.694b0e637241a.png', 'mario'),
+    i('445810240935605.694b0e6371657.png', 'mario')] },
+  { t: 'Djezzy 5G', url: '240934321/Djezzy-5G', media: [
+    v('9DjM6EvG6fp', 'djezzy'),
+    i('326e8b240934321.694b0a553d63d.png', 'djezzy'), i('e86d55240934321.694b0a553e26d.png', 'djezzy'),
+    i('fb0259240934321.694b0a553ed48.png', 'djezzy')] },
+  { t: 'Algeria Game Challenge X', url: '204215329/Algeria-Game-Challenge-X', media: [
+    v('FtxkwSvPawb', 'agcx'), v('8D8eDnG4Huw', 'agcx'), v('7b6sb6bAEwI', 'agcx')] },
+  { t: 'Social Media Reels', url: '217595435/Social-Media-Reels', media: [v('Tb8nDsQgWhU', 'social')] },
+  { t: 'Full Motion Reels', url: '230311947/Full-motion-Reels', media: [v('NJzPSrofRtg', 'fullmotion')] },
+  { t: 'Reels — Edits', url: '214896521/REELS-edits', media: [v('Hr_JSogHFbj', 'reels'), v('C9HqiigjCMx', 'reels')] },
+  { t: 'Logo Animations', url: '208161505/Logo-Animations', media: [
+    v('5_9hBS4P3h4', 'logo'), v('9gVQt8hIAft', 'logo'), v('8YQpkrGyCZF', 'logo'),
+    i('5e5927208161505.693c079e2c07b.png', 'logo'), i('a8b79c208161505.693c079e2cbfa.png', 'logo'),
+    i('4f0f72208161505.693c079e2ba7a.png', 'logo'), i('d52581208161505.693c079e2c533.png', 'logo')] },
+  { t: 'Animated Posts', url: '240334993/Animated-Posts', media: [{ i: 'media/animatedposts-cover.png' }] },
 ];
 
-document.getElementById('grid').innerHTML = projects.map(([t, p, img], i) => `
-  <a class="tile" href="${B + p}" target="_blank" rel="noopener">
-    <img src="img/${img}.png" alt="${t}" loading="lazy" width="404" height="316">
-    <span class="num">${String(i + 1).padStart(2, '0')}</span>
-    <span class="name">${t}</span>
-  </a>`).join('');
+const pad = n => String(n).padStart(2, '0');
+const count = m => {
+  const vids = m.filter(x => x.v).length, imgs = m.length - vids;
+  return [vids && `${vids} video${vids > 1 ? 's' : ''}`, imgs && `${imgs} still${imgs > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
+};
+const el = x => x.v
+  ? `<video src="${x.v}" poster="${x.poster}" muted loop playsinline preload="none"></video>`
+  : `<img src="${x.i}" alt="" loading="lazy">`;
 
-document.getElementById('layer-list').innerHTML = projects
-  .map(([t, p]) => `<li><a href="${B + p}" target="_blank" rel="noopener">${t}</a></li>`).join('');
+document.getElementById('index').innerHTML = projects.map((p, n) =>
+  `<li><a href="#sc${n + 1}"><span>SC${pad(n + 1)}</span>${p.t}<em>${count(p.media)}</em></a></li>`).join('');
 
+document.getElementById('scenes').innerHTML = projects.map((p, n) => {
+  const [lead, ...rest] = p.media;
+  return `<section class="scene" id="sc${n + 1}">
+    <header class="scene-head">
+      <span class="sc">SC${pad(n + 1)}</span>
+      <h2>${p.t}</h2>
+      <a href="${G + p.url}" target="_blank" rel="noopener">Case study on Behance ↗</a>
+    </header>
+    <div class="lead">${el(lead)}</div>
+    ${rest.length ? `<div class="strip">${rest.map(el).join('')}</div>` : ''}
+  </section>`;
+}).join('');
+
+document.getElementById('ticker').textContent =
+  (projects.map(p => p.t).join('  ✦  ') + '  ✦  ').repeat(2);
+
+// Videos play only while on screen, to save battery and bandwidth.
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+}), { threshold: 0.25 });
+document.querySelectorAll('.scene video').forEach(vid => io.observe(vid));
+
+// Click any work video to hear it.
+document.addEventListener('click', e => {
+  const vid = e.target.closest('.scene video');
+  if (vid) vid.muted = !vid.muted;
+});
+
+const hero = document.querySelector('.hero-vid'), snd = document.getElementById('sound');
+snd.onclick = () => { hero.muted = !hero.muted; snd.textContent = hero.muted ? 'Sound off' : 'Sound on'; };
+
+// Timecode follows scroll position like a playhead (25 fps).
+const tc = document.getElementById('tc');
+const frames = () => Math.round(scrollY / 4);
+addEventListener('scroll', () => {
+  const f = frames(), s = Math.floor(f / 25);
+  tc.textContent = `00:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 25)}`;
+}, { passive: true });
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) hero.removeAttribute('autoplay'), hero.pause();
 document.getElementById('y').textContent = new Date().getFullYear();
