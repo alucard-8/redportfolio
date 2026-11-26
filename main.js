@@ -88,7 +88,8 @@ document.getElementById('ticker').textContent =
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
 }), { threshold: 0.25 });
-document.querySelectorAll('.scene video').forEach(vid => io.observe(vid));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll(still ? '.scene video' : '.scene video, .hero-vid').forEach(vid => io.observe(vid));
 
 document.addEventListener('click', e => {
   const vid = e.target.closest('.scene video');
@@ -100,13 +101,16 @@ snd.onclick = () => { hero.muted = !hero.muted; snd.textContent = hero.muted ? '
 
 // Timecode and playhead follow scroll position (25 fps).
 const tc = document.getElementById('tc'), ph = document.getElementById('ph');
+let ticking = false;
 const onScroll = () => {
+  ticking = false;
   const f = Math.round(scrollY / 4), s = Math.floor(f / 25);
   tc.textContent = `00:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 25)}`;
-  ph.style.left = (scrollY / Math.max(1, document.body.scrollHeight - innerHeight) * 100) + '%';
+  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  ph.style.transform = `translateX(${scrollY / max * track.clientWidth}px)`;
 };
-addEventListener('scroll', onScroll, { passive: true });
+addEventListener('scroll', () => { if (!ticking) ticking = true, requestAnimationFrame(onScroll); }, { passive: true });
 onScroll();
 
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) hero.removeAttribute('autoplay'), hero.pause();
+if (still) hero.removeAttribute('autoplay'), hero.pause();
 document.getElementById('y').textContent = new Date().getFullYear();

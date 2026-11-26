@@ -13,7 +13,7 @@ section { padding: clamp(56px, 9vw, 120px) clamp(16px, 4vw, 48px); }
 .btn.ghost { background: transparent; border: 1px solid var(--ink); color: var(--ink); }
 
 /* top bar */
-.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 14px clamp(16px, 4vw, 48px); mix-blend-mode: difference; font-size: 13px; }
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 14px clamp(16px, 4vw, 48px); background: linear-gradient(#0c0b0bcc, transparent); font-size: 13px; }
 .mark { font-weight: 900; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 15px; }
 .rec { width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: blink 1.6s steps(1) infinite; }
 @keyframes blink { 50% { opacity: .2; } }
@@ -23,8 +23,8 @@ nav { display: flex; gap: 20px; }
 
 /* hero: red-orange graded reel, motion-blurred title, corner labels */
 .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #1a0503; }
-.hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) sepia(1) hue-rotate(-35deg) saturate(5) contrast(1.1) brightness(1.1); }
-.hero-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 40%, #ff5a1a40, #8a0a0866 50%, #0c0302ee 100%); }
+.hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 40%, #ff4a1a8c, #a00d0bb3 50%, #0c0302f2 100%); }
 .corner { position: absolute; font-size: 12px; line-height: 1.4; z-index: 2; text-transform: uppercase; }
 .tl { left: clamp(16px, 4vw, 48px); top: 64px; }
 .tr { right: clamp(16px, 4vw, 48px); top: 64px; text-align: right; }
@@ -33,8 +33,7 @@ nav { display: flex; gap: 20px; }
 .blur-title { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%); margin: 0; padding: 0 clamp(16px, 4vw, 48px); font-weight: 900; font-size: clamp(48px, 11.5vw, 190px); line-height: .88; letter-spacing: -.03em; z-index: 2; }
 .blur-title span { display: block; position: relative; }
 .blur-title .r { text-align: right; }
-.blur-title span::before { content: attr(data-t); position: absolute; inset: 0; color: #fff; filter: blur(10px); opacity: .55; transform: translateX(-3%); animation: smear 5s ease-in-out infinite alternate; pointer-events: none; }
-@keyframes smear { to { transform: translateX(3%); } }
+.blur-title span::before { content: attr(data-t); position: absolute; inset: 0; color: #fff; filter: blur(10px); opacity: .5; transform: translateX(-2.5%); pointer-events: none; }
 .hero-note { position: absolute; right: clamp(16px, 4vw, 48px); top: calc(50% + clamp(40px, 9vw, 150px)); z-index: 2; font-size: 12px; margin: 0; }
 .spin { position: absolute; right: clamp(16px, 4vw, 48px); bottom: 90px; width: 96px; height: 96px; z-index: 2; display: grid; place-items: center; text-decoration: none; }
 .spin svg { position: absolute; inset: 0; animation: rot 14s linear infinite; }
@@ -61,7 +60,8 @@ nav { display: flex; gap: 20px; }
 .sd-cap { font-size: 10px; color: var(--mute); text-align: center; padding-bottom: 10px; }
 
 /* scenes: clapperboard */
-.scene { border-top: 1px solid var(--line); background: radial-gradient(ellipse at 50% 0, #2a2626, var(--bg) 70%); }
+/* skip rendering of off-screen scenes */
+.scene { content-visibility: auto; contain-intrinsic-size: auto 1400px; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 50% 0, #2a2626, var(--bg) 70%); }
 .clap { max-width: 1100px; margin: 0 auto 32px; }
 .clap-bar { height: 34px; border-radius: 6px 6px 0 0; transform: rotate(-2.5deg); transform-origin: left bottom; margin-bottom: 4px;
   background: repeating-linear-gradient(-60deg, #1a1a1a 0 28px, #f2f2f2 28px 56px); box-shadow: 0 6px 16px #0006; }
@@ -114,7 +114,7 @@ footer { margin-top: 80px; font: 12px "JetBrains Mono", monospace; opacity: .8; 
 .tl-track a:nth-child(3n) { background: #3d5fa8; color: #e1e9ff; }
 .tl-track a:nth-child(3n+1) { background: #8a3b8f; color: #ffe1ff; }
 .tl-track a:hover { filter: brightness(1.3); }
-.playhead { position: absolute; top: -9px; bottom: -9px; width: 2px; background: var(--red); z-index: 2; pointer-events: none; }
+.playhead { position: absolute; left: 0; top: -9px; bottom: -9px; width: 2px; background: var(--red); z-index: 2; pointer-events: none; }
 .playhead::before { content: ""; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top-color: var(--red); }
 
 @media (max-width: 700px) {
